@@ -1,37 +1,65 @@
 public class Main {
     public static void main(String[] args) {
-        Turtle joshua = new Turtle();
+        Turtle jay = new Turtle();
         Turtle.bgcolor("black");
-        joshua.speed(0);
-        joshua.width(2);
+        jay.speed(0);
 
 
-        joshua.up();
-        joshua.home();
-        joshua.left(180);
-        joshua.forward(180);
-        joshua.right(90);
-        joshua.forward(380);
-        joshua.right(162);
-        joshua.down();
+        jay.up();
+        jay.home();
+        jay.left(180);
+        jay.forward(180);
+        jay.right(90);
+        jay.forward(380);
+        jay.right(162);
+        jay.down();
 
-        joshua.penColor("gold");
+        jay.penColor("gold");
+        jay.width(4);
         for (int i = 0; i < 5; i++) {
-            joshua.forward(15);
-            joshua.left(72);
-            joshua.forward(15);
-            joshua.right(144);
+            jay.forward(15);
+            jay.left(72);
+            jay.forward(15);
+            jay.right(144);
         }
 
+        jay.penColor("white");
+        jay.width(2);
+        for(int i = 0; i < 20; i++){
+            double snowX = -380 + Math.random() * 400;
+            double snowY = Math.random() * 400;
 
-        joshua.up();
-        joshua.home();
-        joshua.left(180);
-        joshua.forward(180);
-        joshua.right(90);
-        joshua.down();
+            jay.up();
+            jay.home();
+            jay.forward(snowX);
+            jay.left(90);
+            jay.forward(snowY);
+            jay.down();
 
-        drawTree(joshua, 11, 75);
+            for (int j = 0; j < 6; j++){
+                jay.forward(12);
+                jay.left(45);
+                jay.forward(5);
+                jay.backward(5);
+                jay.right(90);
+                jay.forward(5);
+                jay.backward(5);
+                jay.left(45);
+                jay.backward(12);
+                jay.right(60);
+            }
+        }
+
+        jay.width(2);
+        jay.up();
+        jay.home();
+        jay.left(180);
+        jay.forward(180);
+        jay.right(90);
+        jay.down();
+
+        drawTree(jay, 11, 75);
+
     }
 
 
@@ -67,5 +95,7 @@ public class Main {
 
         t.right(120);
         t.backward(length);
+
     }
+
 }
